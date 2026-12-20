@@ -1,68 +1,67 @@
 > 📈 **free trading signals — daily picks** — [subscribe here](https://194-242-56-10.sslip.io/m/gh)
 
-# TVHelper · TradingView 助手
+# TVHelper · TradingView Assistant
 
 <img src="assets/icon.png" width="88" alt="TVHelper icon" />
 
-本地运行的 TradingView 桌面版多账号管理器：每个账号一份独立配置目录，可同时在线、互不串号。所有改动只作用于本地副本，不动已安装的 TradingView。
+A locally run multi-account manager for the TradingView desktop app: each account gets its own separate config directory, so several can be online at once without interfering with each other. All changes apply only to the local copy — the installed TradingView is never touched.
 
-## 功能
+## Features
 
-界面上的开关，拨动即生效：
+Flip a switch in the UI and it takes effect right away:
 
-- 拦截广告弹窗
-- 多图表布局解锁
-- 指标叠加解锁
-- 绘图不限
-- 回测报告增强
-- 断线自动恢复
-- 禁用自动更新
-- 本地指标报警
-- 日内周期解锁（A 股、港股的分钟线不再被强制改成日线）
+- Block ad pop-ups
+- Unlock multi-chart layouts
+- Unlock indicator overlays
+- Unlimited drawings
+- Enhanced backtest reports
+- Auto-recover from disconnects
+- Disable auto-updates
+- Local indicator alerts
+- Unlock intraday timeframes (minute bars for A-shares and HK stocks are no longer forced to daily)
 
-## 功能没生效？按这个顺序看
+## Feature not working? Check these in order
 
-先看助手的顶栏标签：
+Start with the label in the app's top bar:
 
-| 标签 | 含义 | 你该做什么 |
+| Label | Meaning | What to do |
 |---|---|---|
-| `● 副本 3.5.x · 补丁完好` | 万事俱备 | 若功能仍无反应，多半是启动的不是副本 —— 见下面第 3 条 |
-| `● 副本 3.5.x · 旧包未清除`（红） | 副本里还留着原始包，客户端会优先加载它，**补丁一条都不执行** | 先点「全部停止」，然后拨动任意开关（会自动清掉它），再「全部启动」 |
-| `● 副本 3.5.x · 补丁异常`（黄） | 有个别补丁没对上 | 点「自检」把报告发出来；日志里 `[!] 功能名` 就是没生效的那条 |
-| `● 副本未生成` | 还没建副本 | 点「添加」创建账号，首次会自动生成副本 |
+| `● Copy 3.5.x · Patches intact` | Everything is ready | If features still don't respond, you're probably not launching the copy — see item 3 below |
+| `● Copy 3.5.x · Old package not cleared` (red) | The original package is still in the copy and the client loads it first, so **none of the patches run** | Click "Stop All" first, then flip any switch (this clears it automatically), then "Start All" |
+| `● Copy 3.5.x · Patch error` (yellow) | A few patches didn't match | Click "Self-check" and send the report; any `[!] feature name` in the log is the one that isn't active |
+| `● Copy not created` | No copy has been created yet | Click "Add" to create an account; the copy is generated automatically the first time |
 
-还没解决，按这四条查：
+Still stuck? Check these four things:
 
-1. **客户端没关就重建** —— 副本里的程序会被占用，构建会中止。先「全部停止」，再重新添加账号或点「重建副本」。
-2. **杀软拦了文件操作** —— 典型表现是重建时删不掉旧包。把 `%USERPROFILE%\.tvx` 加进杀软白名单后重试。
-3. **启动的不是副本** —— 快捷方式、任务栏、开始菜单如果指向系统里安装的 TradingView，补丁自然不会生效。从助手界面启动，或者直接确认任务管理器里 `TradingView.exe` 的路径是 `C:\Users\<你>\.tvx\apps\...`。
-4. **改完没重启客户端** —— 补丁在启动时加载，改开关后必须重启才能生效。
+1. **Rebuilding while the client is still open** — the programs in the copy are in use and the build aborts. Click "Stop All" first, then add the account again or click "Rebuild Copy".
+2. **Antivirus blocking file operations** — the usual symptom is being unable to delete the old package during a rebuild. Add `%USERPROFILE%\.tvx` to your antivirus whitelist, then try again.
+3. **You're not launching the copy** — if the shortcut, taskbar, or Start menu points to the TradingView installed on the system, the patches naturally won't apply. Launch it from the app's UI, or confirm in Task Manager that the path of `TradingView.exe` is `C:\Users\<you>\.tvx\apps\...`.
+4. **Not restarting the client after changes** — patches load at startup, so you must restart after flipping switches for them to take effect.
 
-报警按钮不出现时，图表右侧会有一个红色「报警不可用」小标，鼠标停上去会说明原因和处理方式。
+When the alert button doesn't appear, a small red "Alerts unavailable" badge shows on the right side of the chart; hover over it to see the reason and how to fix it.
 
-界面右上「自检」会生成完整报告（也写到 `~/.tvx/doctor.txt`），反馈问题时把它一起发来最省事。
+"Self-check" in the top right of the UI generates a full report (also written to `~/.tvx/doctor.txt`); including it when you report a problem is the easiest way to get help.
 
-## 构建
+## Build
 
-需要 Rust stable 与 MSVC 工具链（Windows）：
+Requires Rust stable and the MSVC toolchain (Windows):
 
 ```bash
 cargo build --release
 # 产物：target/release/tvhelper(.exe)
 ```
 
-## 交流群
+## Community
 
-TVHelp 交流群，可加作者微信：
+TVHelp chat group — you can add the author on WeChat:
 
-<img src="assets/wechat-qr.png" width="240" alt="作者微信二维码" />
+<img src="assets/wechat-qr.png" width="240" alt="Author's WeChat QR code" />
 
-## 免责声明
+## Disclaimer
 
-- 非官方工具，与 TradingView, Inc. 无关联；TradingView 名称与商标归其权利人所有。
-- 仅在本机运行，不修改原始安装、不上传账号数据；不绕过服务端配额或订阅机制。
-- 使用前请遵守 TradingView 服务条款，风险自负。
-
+- Unofficial tool, not affiliated with TradingView, Inc.; the TradingView name and trademarks belong to their respective owners.
+- Runs entirely on your machine — it doesn't modify the original installation, doesn't upload account data, and doesn't bypass server-side quotas or subscription mechanisms.
+- Please comply with TradingView's Terms of Service before use; use at your own risk.
 
 ---
 
